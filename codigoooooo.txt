@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz da Riqueza 💰</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); margin: 0; padding: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #333; }
+    .container { background: #ffffff; width: 95%; max-width: 900px; padding: 30px; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: fadeIn 1s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    h1 { text-align: center; color: #5a2dd8; }
+    .progress { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 20px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #667eea, #5a2dd8); transition: width 0.4s ease; }
+    .question { display: none; animation: slide 0.5s ease; }
+    @keyframes slide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    .question.active { display: block; }
+    label { font-weight: bold; }
+    select, textarea { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; }
+    textarea { min-height: 90px; }
+    button { background: linear-gradient(90deg, #667eea, #5a2dd8); color: white; border: none; padding: 12px 25px; border-radius: 30px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+    button:hover { opacity: 0.9; }
+    .center { text-align: center; }
+    .hidden { display: none; }
+    .paywall { text-align: center; background: #f3f0ff; padding: 30px; border-radius: 12px; animation: fadeIn 0.8s ease; }
+    .result { text-align: center; animation: fadeIn 0.8s ease; }
+    .percent { font-size: 64px; color: #5a2dd8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Quiz da Riqueza</h1>
+    <p class="center">Responde às 25 perguntas e descobre o teu potencial financeiro</p>
+
+    <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+
+    <form id="quizForm">
+      <!-- Todas as 25 perguntas com classe 'question' -->
+
+      <div class="question active">
+        <label>1. Costumas poupar dinheiro?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Nunca</option>
+          <option>Às vezes</option>
+          <option>Frequentemente</option>
+          <option>Sempre</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>2. Tens mais do que uma fonte de rendimento?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>3. O que farias se recebesses 10.000€ hoje?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>4. Investes ou já investiste dinheiro?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Nunca</option>
+          <option>Já investi</option>
+          <option>Invisto regularmente</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>5. Onde te vês financeiramente daqui a 10 anos?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>6. Tens objetivos financeiros definidos?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Mais ou menos</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>7. Quanto tempo dedicas a aprender sobre dinheiro?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Nenhum</option>
+          <option>Pouco</option>
+          <option>Muito</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>8. Que tipo de negócio gostarias de criar?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>9. Costumas correr riscos calculados?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Nunca</option>
+          <option>Às vezes</option>
+          <option>Frequentemente</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>10. Qual a tua maior dificuldade financeira atual?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>11. Trabalhas ou estudas atualmente?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Estudo</option>
+          <option>Trabalho</option>
+          <option>Ambos</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>12. Tens controlo dos teus gastos mensais?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Mais ou menos</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>13. O que significa riqueza para ti?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>14. Costumas definir metas anuais?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Às vezes</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>15. Qual área achas mais rentável hoje?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>16. Estarias disposto a empreender?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Talvez</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>17. Quanto valorizas educação financeira?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Pouco</option>
+          <option>Médio</option>
+          <option>Muito</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>18. Que hábitos queres mudar?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>19. Tens alguém que te inspire financeiramente?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>20. Onde gostarias de investir no futuro?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>21. Planeias o teu futuro financeiro?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Às vezes</option>
+          <option>Sim</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>22. Que competências queres desenvolver?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>23. Costumas sair da zona de conforto?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Nunca</option>
+          <option>Às vezes</option>
+          <option>Sempre</option>
+        </select>
+      </div>
+      <div class="question">
+        <label>24. O que te motiva a ganhar dinheiro?</label>
+        <textarea required></textarea>
+      </div>
+      <div class="question">
+        <label>25. Estás disposto a trabalhar consistentemente 5 anos?</label>
+        <select required>
+          <option value="">Seleciona</option>
+          <option>Não</option>
+          <option>Sim</option>
+        </select>
+      </div>
+
+      <div class="center"><button type="button" id="nextBtn">Próxima</button></div>
+    </form>
+
+    <div id="paywall" class="paywall hidden">
+      <h2>🔥 Promoção Especial</h2>
+      <p style="font-size:18px;">Antes: <span style="text-decoration:line-through; color:#999;">7,99€</span></p>
+      <p style="font-size:22px; font-weight:bold; color:#5a2dd8;">Agora apenas 0,59€</p>
+      <p>Desbloqueia a tua percentagem de ficar rico</p>
+      <a href="https://buy.stripe.com/test_cNicMYbzX0cQg7Q0OO48000"><button>Desbloquear por 0,59€</button></a>
+      <p style="font-size:12px">Pagamento seguro via Stripe • Conteúdo educativo</p>
+    </div>
+
+    <div id="result" class="result hidden">
+      <h2>📊 Resultado Final</h2>
+      <p>A tua probabilidade estimada é:</p>
+      <div id="percent" class="percent"></div>
+      <h3>💡 Dicas para ficares rico nos próximos 5 anos</h3>
+      <ul style="text-align:left; max-width:600px; margin:20px auto;">
+        <li>Investe em educação financeira e competências digitais</li>
+        <li>Cria mais do que uma fonte de rendimento</li>
+        <li>Aprende a poupar e investir regularmente</li>
+        <li>Define objetivos financeiros claros e mensuráveis</li>
+        <li>Evita dívidas desnecessárias e controla gastos</li>
+      </ul>
+      <p style="font-size:12px">Conteúdo educativo / entretenimento</p>
+    </div>
+  </div>
+
+  <script>
+    const questions = document.querySelectorAll('.question');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressBar = document.getElementById('progressBar');
+    const form = document.getElementById('quizForm');
+    const paywall = document.getElementById('paywall');
+    const result = document.getElementById('result');
+
+    let current = 0;
+
+    function updateProgress() {
+      const percent = ((current) / questions.length) * 100;
+      progressBar.style.width = percent + '%';
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (questions.length === 0) return;
+      const inputs = questions[current].querySelectorAll('select, textarea');
+      for (let input of inputs) {
+        if (!input.value) return alert('Responde à pergunta antes de continuar');
+      }
+
+      questions[current].classList.remove('active');
+      current++;
+
+      if (current < questions.length) {
+        questions[current].classList.add('active');
+        updateProgress();
+        if (current === questions.length - 1) nextBtn.textContent = 'Submeter';
+      } else {
+        form.classList.add('hidden');
+        paywall.classList.remove('hidden');
+        progressBar.style.width = '100%';
+      }
+    });
+  </script>
+</body>
+</html>
